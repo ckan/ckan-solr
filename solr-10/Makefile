@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 CKAN_VERSION=2.11
 CKAN_BRANCH=dev-v$(CKAN_VERSION)
-SOLR_VERSION=10.0
+SOLR_VERSION=10.1
 TAG_NAME="ckan/ckan-solr:$(CKAN_VERSION)-solr10"
 ALT_TAG_NAME="ckan/ckan-solr:$(CKAN_VERSION)-solr$(SOLR_VERSION)"
 TAG_NAME_SPATIAL="ckan/ckan-solr:$(CKAN_VERSION)-solr10-spatial"

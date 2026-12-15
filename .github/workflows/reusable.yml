@@ -73,12 +73,6 @@ jobs:
         run: |
           cd ckan
           git checkout ${{ inputs.ckan_branch }}
-      - name: Install requirements-setuptools.txt (CKAN 2.9 only)
-        if: ${{ inputs.ckan_branch == 'dev-v2.9'}}
-        run: |
-          cd ckan
-          pip install -r requirement-setuptools.txt
-          pip install wheel
       - name: Install requirements and CKAN
         run: |
           cd ckan
