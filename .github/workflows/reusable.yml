@@ -89,6 +89,10 @@ jobs:
           ckan config-tool test-core.ini ckan.datastore.read_url=${DATASTORE_READ_URL}
           ckan config-tool test-core.ini solr_url=${SOLR_URL}
           ckan config-tool test-core.ini ckan.redis.url=${REDIS_URL}
+      - name: Set datastore permissions and tables
+        run: |
+          cd ckan
+          ckan -c test-core.ini datastore set-permissions | PGPASSWORD=postgres psql --host=localhost --username=postgres
       - name: Execute tests
         run: |
           cd ckan
