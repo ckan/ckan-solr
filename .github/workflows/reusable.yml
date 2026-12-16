@@ -89,10 +89,12 @@ jobs:
           ckan config-tool test-core.ini ckan.datastore.read_url=${DATASTORE_READ_URL}
           ckan config-tool test-core.ini solr_url=${SOLR_URL}
           ckan config-tool test-core.ini ckan.redis.url=${REDIS_URL}
+      # `pass` is the superuser password baked into ckan/ckan-postgres-dev; the
+      # service's POSTGRES_PASSWORD is ignored because its data dir is pre-initialized.
       - name: Set datastore permissions and tables
         run: |
           cd ckan
-          ckan -c test-core.ini datastore set-permissions | PGPASSWORD=postgres psql --host=localhost --username=postgres
+          ckan -c test-core.ini datastore set-permissions | PGPASSWORD=pass psql --host=localhost --username=postgres
       - name: Execute tests
         run: |
           cd ckan
