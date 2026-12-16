@@ -79,7 +79,7 @@ jobs:
           pip install -U pip
           pip install -r requirements.txt
           pip install -r dev-requirements.txt
-          pip install .
+          pip install -e .
           pip check
       - name: Set config file
         run: |
